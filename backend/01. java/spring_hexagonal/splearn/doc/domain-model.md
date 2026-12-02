@@ -42,11 +42,11 @@ _Entity_
 #### 속성
 - email: 이메일 - ID
 - nickname: 닉네임
-- password: 비밀번호
+- passwordHash: 비밀번호
 - status: 회원 상태
 
 #### 행위
-- constructor(): 회원 생성: email, nickname, password, status
+- constructor(): 회원 생성: email, nickname, passwordHash, status
 - activate: 가입을 완료 시킨다.
 - deactivated: 탈퇴시킨다.
 
