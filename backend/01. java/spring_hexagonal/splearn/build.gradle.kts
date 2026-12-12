@@ -2,6 +2,7 @@ plugins {
     java
     id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
+    id("com.github.spotbugs") version "6.5.15" // not null 체크 플러그인
 }
 
 group = "com.github"

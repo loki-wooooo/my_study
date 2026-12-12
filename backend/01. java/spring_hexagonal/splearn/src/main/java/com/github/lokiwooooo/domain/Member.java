@@ -21,6 +21,8 @@ public class Member {
 
     // entity의 상태가 변경되는건 특정 시점의 특정상태 (getter, setter 사용 X)
     // 상태변경은 한번에 일어나는게 좋음
+    // java null을 근본적으로 못막음(= 코틀린은 가능함 '?')
+    // JSR -> 정식스펙은 아님
     public Member(String email, String nickname, String passwordHash) {
         this.email = Objects.requireNonNull(email);
         this.nickname = Objects.requireNonNull(nickname);
