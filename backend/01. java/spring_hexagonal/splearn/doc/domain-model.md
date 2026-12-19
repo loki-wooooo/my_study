@@ -35,6 +35,7 @@
     - 고유한 식별자(Identity)를 가지고 이를 통해서 개별적으로 구분된다.
     - 생명주기(life cycle)를 가진다. 시간에 흐름에 따라 상태가 변경될 수 있다.
 
+
 ## 도메인 모델
 
 ### 회원(Member)
@@ -42,19 +43,25 @@ _Entity_
 #### 속성
 - `email`: 이메일 - ID
 - `nickname`: 닉네임
-- `passwordHash`: 비밀번호
+- `passwordHash`: 비밀번호 해시
 - `status`: 회원 상태
 
 #### 행위
-- `constructor()`: 회원 생성: email, nickname, passwordHash, status
+- `static create()`: 회원 생성: email, nickname, password, passwordEncoder, status
 - `activate()`: 가입을 완료 시킨다.
 - `deactivated()`: 탈퇴시킨다.
+- `verifyPassword()`: 비밀번호를 검증한다.
+- `changeNickname()`: 닉네임을 변경한다.
+- `changePassword()`: 비밀번호를 변경한다.
+
 
 #### 규칙
 - 회원 생성후 상태는 가입 대기
 - 일정 조건을 만족하면 가입 완료가 된다.
 - 가입 대기 상태에서만 가입 완료가 될 수 있다.
 - 가입 완료된 상태에서는 탈퇴 할 수 있다.
+- 회원의 비밀번호는 해시를 만들어서 저장한다.
+- 비밀번호를 해시를 이용해서 검증한다.
 
 ### 회원상태(MemberStatus)
 _Enum_
@@ -62,6 +69,13 @@ _Enum_
 - `PENDING`: 가입 대기
 - `ACTIVE`: 가입 완료
 - `DEACTIVATED`: 탈퇴
+
+### 비밀번호 인코더(Password Encoder)
+_Domain Service_
+#### 행위
+- `encode()`: 비밀번호를 암호화하기
+- `matches()`: 비밀번호가 일치하는지 확인
+
 
 ### 강사
 

@@ -23,11 +23,16 @@ public class Member {
     // 상태변경은 한번에 일어나는게 좋음
     // java null을 근본적으로 못막음(= 코틀린은 가능함 '?')
     // JSR -> 정식스펙은 아님
-    public Member(String email, String nickname, String passwordHash) {
+    private Member(String email, String nickname, String passwordHash) {
         this.email = Objects.requireNonNull(email);
         this.nickname = Objects.requireNonNull(nickname);
         this.passwordHash = Objects.requireNonNull(passwordHash);
         this.status = MemberStatus.PENDING;
+    }
+
+    // 정적 팩터리 메서드 패턴을 이용해서 외부에서 실행하도록 함
+    public static Member create(final String email, final String nickname, final String password, final PasswordEncoder passwordEncoder){
+       return new Member(email, nickname, passwordEncoder.encode(password));
     }
 
     public void activate() {
@@ -42,5 +47,17 @@ public class Member {
         Assert.state(status == MemberStatus.ACTIVE, "ACTIVE 상태가 아닙니다.");
 
         this.status = MemberStatus.DEACTIVATED;
+    }
+
+    public boolean verifyPassword(String password, PasswordEncoder passwordEncoder) {
+        return passwordEncoder.matches(password, this.passwordHash);
+    }
+
+    public void changeNickname(String nickname) {
+        this.nickname = nickname;
+    }
+
+    public void changePassword(String password, PasswordEncoder passwordEncoder) {
+        this.passwordHash = passwordEncoder.encode(password);
     }
 }
