@@ -5,12 +5,13 @@ import lombok.ToString;
 import org.springframework.util.Assert;
 
 import java.util.Objects;
+import java.util.regex.Pattern;
 
 @Getter
 @ToString
 public class Member {
 
-    private String email;
+    private Email email;
 
     private String nickname;
 
@@ -27,7 +28,9 @@ public class Member {
     public static Member create(MemberCreateRequest createRequest, PasswordEncoder passwordEncoder) {
         Member member = new Member();
 
-        member.email = Objects.requireNonNull(createRequest.email());
+        String email = createRequest.email();
+
+        member.email = new Email(email);
         member.nickname = Objects.requireNonNull(createRequest.nickname());
         member.passwordHash = Objects.requireNonNull(passwordEncoder.encode(createRequest.password()));
 
