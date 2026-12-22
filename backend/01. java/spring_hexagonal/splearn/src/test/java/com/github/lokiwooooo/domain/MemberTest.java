@@ -13,8 +13,8 @@ class MemberTest {
     PasswordEncoder passwordEncoder;
 
     @BeforeEach
-    void setup(){
-        this.passwordEncoder= new PasswordEncoder() {
+    void setup() {
+        this.passwordEncoder = new PasswordEncoder() {
             @Override
             public String encode(String password) {
                 return password.toUpperCase();
@@ -26,7 +26,7 @@ class MemberTest {
             }
         };
 
-        member = Member.create("toby@spring.com", "Toby", "secret", passwordEncoder);
+        member = Member.create(new MemberCreateRequest("toby@spring.com", "Toby", "secret"), passwordEncoder);
     }
 
     @Test
@@ -53,7 +53,7 @@ class MemberTest {
         assertThatThrownBy(member::activate)
                 .isInstanceOf(IllegalStateException.class);
     }
-    
+
     @Test
     void deactivate() {
         member.activate();
@@ -79,7 +79,7 @@ class MemberTest {
     }
 
     @Test
-    void verifyPassword(){
+    void verifyPassword() {
         assertThat(member.verifyPassword("secret", passwordEncoder)).isTrue();
         assertThat(member.verifyPassword("hello", passwordEncoder)).isFalse();
     }
@@ -98,5 +98,18 @@ class MemberTest {
         member.changePassword("verysecret", passwordEncoder);
 
         assertThat(member.verifyPassword("verysecret", passwordEncoder)).isTrue();
+    }
+
+    @Test
+    void isActive() {
+        assertThat(member.isActive()).isFalse();
+
+        member.activate();
+
+        assertThat(member.isActive()).isTrue();
+
+        member.deactivate();
+
+        assertThat(member.isActive()).isFalse();
     }
 }
